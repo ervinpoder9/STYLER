@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stiilis — Personal styling for men</title>
-<meta name="description" content="Personal styling for men. Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
+<meta name="description" content="Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
@@ -84,6 +84,7 @@
   .hero{padding:clamp(64px,12vh,132px) 0 clamp(52px,8vh,84px)}
   .hero h1{font-size:clamp(44px,8.4vw,86px);max-width:15ch;margin:22px 0 0}
   .hero h1 em{font-style:italic;color:var(--wine-lift)}
+  @media(max-width:480px){.hero h1 .brk{display:block}}
   .hero p.lede{margin-top:26px;max-width:56ch;color:#CFCBBE;font-size:clamp(16px,2vw,19px)}
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
   .btn{
@@ -218,14 +219,14 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="tag">Personal styling — Menswear</span>
-    <h1><span style="display:block; white-space:nowrap">Style <span style="color:var(--wine-lift)">isn't</span> bought.</span><span style="display:block; white-space:nowrap">But it has to start <span style="color:var(--wine-lift)">somewhere</span>.</span></h1>
+    <h1><span style="display:block; white-space:nowrap">Style <span style="color:var(--wine-lift)">isn't</span> bought.</span><span style="display:block; white-space:nowrap">But it has to start <span class="brk"><span style="color:var(--wine-lift)">somewhere</span>.</span></span></h1>
     <p class="lede">Personal style is an uncomfortable topic for many men. At Stiilis we will show you, in theory and practice, how clothing choices can exist within and refine your daily life.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="#enquire">Book a consultation</a>
       <a class="btn btn-line" href="#process">See how it works</a>
     </div>
     <div class="heroline">
-      <span class="tag">Online, worldwide — English &amp; Eesti</span>
+      <span class="tag">Online, worldwide</span>
       <hr class="chalkrule">
     </div>
   </div>
