@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Cut — Personal styling for men</title>
+<meta name="description" content="Personal styling for men. Work wardrobes, everyday style and one-off occasions, planned down to the size, the shop and the price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cloth:#171C29;
+    --cloth-deep:#11151F;
+    --chalk:#E9E5D8;
+    --chalk-dim:#9A9789;
+    --drab:#7E7B69;
+    --wine:#7E2F3D;
+    --wine-lift:#9A3B4B;
+    --paper:#EFEBE1;
+    --ink:#20242F;
+
+    --display:"Instrument Serif",Georgia,serif;
+    --body:"Karla",system-ui,sans-serif;
+    --ticket:"Barlow Condensed",Arial Narrow,sans-serif;
+
+    --gut:clamp(20px,5vw,64px);
+    --maxw:1160px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cloth);
+    color:var(--chalk);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* twill — suiting cloth is a diagonal weave */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(45deg,rgba(233,229,216,.016) 0 1px,transparent 1px 5px);
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+  a{color:inherit}
+
+  .tag{
+    font-family:var(--ticket);text-transform:uppercase;letter-spacing:.22em;
+    font-size:12px;font-weight:500;color:var(--drab);
+  }
+  .chalkrule{border:0;border-top:1px dashed rgba(233,229,216,.28);margin:0}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(23,28,41,.88);backdrop-filter:blur(10px);
+       border-bottom:1px solid rgba(233,229,216,.12)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .mark{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.3em;font-size:15px;font-weight:600;text-decoration:none}
+  .mark span{color:var(--wine-lift)}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:13.5px;
+              text-decoration:none;color:var(--chalk-dim);transition:color .2s}
+  .navlinks a:hover{color:var(--chalk)}
+  .navlinks a.now{color:var(--chalk);border-bottom:1px solid var(--wine-lift);padding-bottom:2px}
+  @media(max-width:720px){.navlinks a:not(.now){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(64px,12vh,132px) 0 clamp(52px,8vh,84px)}
+  .hero h1{font-size:clamp(44px,8.4vw,86px);max-width:15ch;margin:22px 0 0}
+  .hero h1 em{font-style:italic;color:var(--wine-lift)}
+  .hero p.lede{margin-top:26px;max-width:56ch;color:#CFCBBE;font-size:clamp(16px,2vw,19px)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-block;font-family:var(--ticket);text-transform:uppercase;letter-spacing:.18em;
+    font-size:14px;font-weight:600;padding:15px 30px;text-decoration:none;border:1px solid transparent;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn-solid{background:var(--wine);color:var(--chalk)}
+  .btn-solid:hover{background:var(--wine-lift)}
+  .btn-line{border-color:rgba(233,229,216,.4);color:var(--chalk)}
+  .btn-line:hover{border-color:var(--chalk);background:rgba(233,229,216,.07)}
+  .heroline{margin-top:clamp(48px,8vh,80px)}
+  .heroline .tag{display:block;margin-bottom:14px}
+
+  /* ---------- generic section ---------- */
+  .sec{padding:clamp(64px,10vh,110px) 0}
+  .sec-head{margin-bottom:44px}
+  .sec-head h2{font-size:clamp(32px,5vw,52px);margin-top:14px;max-width:20ch}
+
+  /* ---------- premise ---------- */
+  .premise{background:var(--paper);color:var(--ink)}
+  .premise .tag{color:#6E6B5C}
+  .premise .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .premise p+p{margin-top:18px}
+  .premise .quote{
+    font-family:var(--display);font-size:clamp(26px,3.6vw,38px);line-height:1.18;
+    border-left:2px solid var(--wine);padding-left:24px;color:var(--ink);
+  }
+  @media(max-width:820px){.premise .cols{grid-template-columns:1fr}}
+
+  /* ---------- services : tailor's tickets ---------- */
+  .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.tickets{grid-template-columns:1fr}}
+  .ticket{
+    border:1px solid rgba(233,229,216,.22);padding:30px 26px 26px;display:flex;flex-direction:column;
+    background:rgba(233,229,216,.022);transition:border-color .25s,transform .25s,background .25s;
+  }
+  .ticket:hover{border-color:rgba(233,229,216,.5);background:rgba(233,229,216,.05);transform:translateY(-3px)}
+  .ticket .ref{display:flex;justify-content:space-between;align-items:baseline;
+               font-family:var(--ticket);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--drab)}
+  .ticket h3{font-size:30px;margin:16px 0 6px}
+  .ticket .who{color:var(--chalk-dim);font-size:15px;min-height:3em}
+  .ticket .price{font-family:var(--display);font-size:34px;margin:20px 0 4px}
+  .ticket .price small{font-family:var(--body);font-size:13px;color:var(--drab);letter-spacing:.04em}
+  .ticket ul{list-style:none;margin:20px 0 26px}
+  .ticket li{position:relative;padding-left:20px;margin-bottom:10px;font-size:15px;color:#CFCBBE}
+  .ticket li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:1px;background:var(--wine-lift)}
+  .ticket .btn{margin-top:auto;text-align:center}
+  .after-tickets{margin-top:28px;color:var(--chalk-dim);font-size:15.5px;max-width:62ch}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{padding:26px 24px 30px 0;border-top:1px dashed rgba(233,229,216,.3)}
+  .step .n{font-family:var(--ticket);font-size:12px;letter-spacing:.24em;color:var(--wine-lift);display:block;margin-bottom:14px}
+  .step h3{font-size:23px;margin-bottom:10px}
+  .step p{font-size:15px;color:var(--chalk-dim)}
+
+  /* ---------- about ---------- */
+  .about{background:var(--paper);color:var(--ink)}
+  .about .tag{color:#6E6B5C}
+  .about .cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .about h2{font-size:clamp(32px,5vw,50px)}
+  .about p+p{margin-top:18px}
+  .creds{margin-top:28px;border-top:1px dashed rgba(32,36,47,.35);padding-top:20px}
+  .creds div{display:flex;gap:14px;margin-bottom:9px;font-size:15px}
+  .creds b{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:12px;
+           color:#6E6B5C;font-weight:600;min-width:92px;padding-top:3px}
+  @media(max-width:820px){.about .cols{grid-template-columns:1fr}}
+
+  /* ---------- faq ---------- */
+  details{border-top:1px dashed rgba(233,229,216,.3);padding:20px 0}
+  details:last-of-type{border-bottom:1px dashed rgba(233,229,216,.3)}
+  summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(20px,2.6vw,25px);
+          display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--wine-lift);font-family:var(--body);font-size:22px;flex:none}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:14px;color:var(--chalk-dim);max-width:70ch;font-size:16px}
+
+  /* ---------- enquire ---------- */
+  .enquire{background:var(--cloth-deep)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .f-full{grid-column:1/-1}
+  @media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+  label{display:block;font-family:var(--ticket);text-transform:uppercase;letter-spacing:.18em;
+        font-size:12px;color:var(--drab);margin-bottom:8px}
+  input,select,textarea{
+    width:100%;background:transparent;border:1px solid rgba(233,229,216,.28);color:var(--chalk);
+    font-family:var(--body);font-size:16px;padding:13px 14px;border-radius:0;transition:border-color .2s;
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--drab) 50%),linear-gradient(135deg,var(--drab) 50%,transparent 50%);
+         background-position:calc(100% - 19px) 22px,calc(100% - 14px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+  select option{background:var(--cloth-deep);color:var(--chalk)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine-lift)}
+  textarea{min-height:130px;resize:vertical}
+  .form-note{margin-top:18px;font-size:14px;color:var(--drab)}
+  :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid var(--wine-lift);outline-offset:3px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid rgba(233,229,216,.14);padding:34px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer p,footer a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;color:var(--drab)}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--chalk)}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .ticket:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Well<span>&nbsp;/&nbsp;</span>Cut</a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+      <a class="now" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Personal styling — Menswear</span>
+    <h1>You don't need more clothes. You need the <em>right thirty</em>.</h1>
+    <p class="lede">Styling for men who want to look considered without having to become interested in fashion. Work wardrobes, everyday style, and the occasional suit — planned down to the size, the shop and the price.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#enquire">Book a consultation</a>
+      <a class="btn btn-line" href="#process">See how it works</a>
+    </div>
+    <div class="heroline">
+      <span class="tag">Online, worldwide — English &amp; Eesti</span>
+      <hr class="chalkrule">
+    </div>
+  </div>
+</header>
+
+<section class="sec premise rv">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="tag">The premise</span>
+        <p class="quote" style="margin-top:16px">Most men who dress badly don't have bad taste. They have no system.</p>
+      </div>
+      <div>
+        <p>The usual pattern: you buy something when you need it, in a hurry, from wherever is nearest. Individually the items are fine. Together they don't work, because nothing was chosen with anything else in mind.</p>
+        <p>So the wardrobe fills up and there's still nothing to wear. You default to the same two outfits. You suspect the problem is money or your body, and it usually isn't — it's fit, proportion, and a plan.</p>
+        <p>That's the whole job. I work out what suits you, in your life, at your budget, and hand you a list specific enough to act on without thinking about it again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Services</span>
+      <h2>Three ways in.</h2>
+    </div>
+    <div class="tickets rv">
+
+      <article class="ticket">
+        <div class="ref"><span>Ref. 01</span><span>Most popular</span></div>
+        <h3>The Foundation</h3>
+        <p class="who">For a wardrobe that's never been planned. Start here if you're not sure what you need.</p>
+        <div class="price">€180</div>
+        <ul>
+          <li>Detailed intake and measurements</li>
+          <li>Audit of what you already own</li>
+          <li>45-minute video consultation</li>
+          <li>A 30-piece wardrobe plan</li>
+          <li>Shopping list: item, size, shop, price</li>
+          <li>Two weeks of follow-up questions</li>
+        </ul>
+        <a class="btn btn-solid" href="#enquire">Book the Foundation</a>
+      </article>
+
+      <article class="ticket">
+        <div class="ref"><span>Ref. 02</span><span>Professional</span></div>
+        <h3>Work &amp; Promotion</h3>
+        <p class="who">For when the job changed and the clothes didn't. New role, client-facing work, or a step up.</p>
+        <div class="price">€240</div>
+        <ul>
+          <li>Everything in the Foundation</li>
+          <li>Read on your industry's dress code</li>
+          <li>Ten interchangeable work outfits</li>
+          <li>Tailoring notes for your fitter</li>
+          <li>Interview and presentation looks</li>
+          <li>One month of follow-up</li>
+        </ul>
+        <a class="btn btn-line" href="#enquire">Book Work &amp; Promotion</a>
+      </article>
+
+      <article class="ticket">
+        <div class="ref"><span>Ref. 03</span><span>One-off</span></div>
+        <h3>The Occasion</h3>
+        <p class="who">One event, one outfit, done properly. Weddings, black tie, a first big dinner.</p>
+        <div class="price">€140</div>
+        <ul>
+          <li>What the dress code actually means</li>
+          <li>A complete outfit to the shoes</li>
+          <li>Buy or hire, costed both ways</li>
+          <li>Where to buy it in your city</li>
+          <li>Alteration list for the tailor</li>
+          <li>Final check before the day</li>
+        </ul>
+        <a class="btn btn-line" href="#enquire">Book the Occasion</a>
+      </article>
+
+    </div>
+    <p class="after-tickets rv">Already worked together? Seasonal updates run at €90 twice a year — a short call and a revised list as the weather and your wardrobe change.</p>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">How it works</span>
+      <h2>Four steps, about two weeks.</h2>
+    </div>
+    <div class="steps rv">
+      <div class="step">
+        <span class="n">Step 01</span>
+        <h3>Questionnaire</h3>
+        <p>Measurements, budget, your job, your city, and photos of what's in the wardrobe now. Takes about twenty minutes.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step 02</span>
+        <h3>Consultation</h3>
+        <p>A 45-minute video call. I ask what you actually wear, what you avoid, and what you've never been able to make work.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step 03</span>
+        <h3>The plan</h3>
+        <p>A written wardrobe plan and an itemised shopping list — every piece named, sized, priced, and linked to somewhere you can buy it.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step 04</span>
+        <h3>Follow-up</h3>
+        <p>Two weeks on, we go through what arrived. What fits, what goes back, what to have altered and by how much.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <span class="tag">About</span>
+        <h2 style="margin-top:14px">A degree in fashion, spent entirely on menswear.</h2>
+      </div>
+      <div class="rv">
+        <p>I studied fashion formally and specialised in classic menswear — tailoring, proportion, cloth, and the rules worth keeping. Most style advice online is written by people guessing. Mine isn't.</p>
+        <p>I'm not interested in making you fashionable. Trends age badly and cost money. I'm interested in you owning a small number of things that fit properly, work together, and still look right in five years.</p>
+        <p>Everything runs online, so it works wherever you are. What you get back is written down and specific — not a mood board you still have to interpret.</p>
+        <div class="creds">
+          <div><b>Focus</b><span>Classic and contemporary menswear, tailoring, fit</span></div>
+          <div><b>Format</b><span>Video consultation and written plan, delivered online</span></div>
+          <div><b>Based</b><span>Tallinn, Estonia — working internationally</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Questions</span>
+      <h2>Before you book.</h2>
+    </div>
+    <div class="rv">
+      <details>
+        <summary>Do I need a big budget?</summary>
+        <p>No. The plan is built around whatever you tell me you can spend, and the budget goes further than you'd expect once it stops going on things you don't wear. Spending well matters more than spending a lot — though I'll tell you honestly which few pieces are worth more.</p>
+      </details>
+      <details>
+        <summary>Do I have to send photos of myself?</summary>
+        <p>Photos of your clothes, yes — I need to see what you already own. Photos of you in a few of those outfits help a great deal with fit and proportion, but they're optional and they go no further than me. Measurements alone are enough to work with.</p>
+      </details>
+      <details>
+        <summary>What if I don't like the plan?</summary>
+        <p>Tell me and I'll revise it — that's included, not an extra. The plan is only useful if you'll actually wear it, so pushing back is part of the process rather than a complaint.</p>
+      </details>
+      <details>
+        <summary>Can you work with shops in my country?</summary>
+        <p>Yes. Tell me where you are and where you already shop, and the list is built from what you can actually order and return without paying customs on it.</p>
+      </details>
+      <details>
+        <summary>How is this different from asking an AI?</summary>
+        <p>A chatbot will give you a plausible list of garments. It can't see how your jacket sits across the shoulders, doesn't know that a shop's medium runs short in the body, and won't tell you the thing you asked for is wrong for you. That judgement is what you're paying for.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec enquire" id="enquire">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Enquire</span>
+      <h2>Tell me what you're working with.</h2>
+      <p style="margin-top:16px;color:var(--chalk-dim);max-width:56ch">No obligation. I'll reply within two days and say honestly whether I can help.</p>
+    </div>
+
+    <form class="rv" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-grid">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div>
+          <label for="service">What do you need</label>
+          <select id="service" name="service">
+            <option>The Foundation — everyday style</option>
+            <option>Work &amp; Promotion</option>
+            <option>The Occasion — one event</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" placeholder="Where you'll be shopping">
+        </div>
+        <div class="f-full">
+          <label for="message">What's the situation</label>
+          <textarea id="message" name="message" placeholder="What you wear now, what isn't working, roughly what you'd want to spend, and any deadline you're working to."></textarea>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-solid" type="submit">Send enquiry</button>
+      </div>
+      <p class="form-note">Or email directly — hello@example.com</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Well / Cut — Personal styling for men</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
