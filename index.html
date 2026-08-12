@@ -78,7 +78,23 @@
               text-decoration:none;color:var(--chalk-dim);transition:color .2s}
   .navlinks a:hover{color:var(--chalk)}
   .navlinks a.now{color:var(--chalk);border-bottom:1px solid var(--wine-lift);padding-bottom:2px}
-  @media(max-width:720px){.navlinks a:not(.now){display:none}}
+  .menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;
+             background:none;border:0;padding:0;cursor:pointer}
+  .menu-btn span{display:block;height:2px;width:100%;background:var(--chalk);transition:transform .25s,opacity .25s}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:720px){
+    .menu-btn{display:flex}
+    .navlinks{
+      position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--cloth-deep);border-bottom:1px solid rgba(233,229,216,.12);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:260px}
+    .navlinks a{padding:16px var(--gut);border-top:1px dashed rgba(233,229,216,.14)}
+    .navlinks a.now{border-bottom:0}
+  }
 
   /* ---------- hero ---------- */
   .hero{padding:clamp(64px,12vh,132px) 0 clamp(52px,8vh,84px)}
@@ -207,7 +223,10 @@
 <nav class="nav">
   <div class="wrap">
     <a class="mark" href="#top">Stiilis</a>
-    <div class="navlinks">
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navlinks" id="navlinks">
       <a href="#services">Services</a>
       <a href="#process">How it works</a>
       <a href="#about">About</a>
@@ -457,6 +476,23 @@
   },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+
+var menuBtn = document.getElementById('menu-btn');
+var navLinks = document.getElementById('navlinks');
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', function() {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 var enquiryForm = document.getElementById('enquiry-form');
 if (enquiryForm) {
