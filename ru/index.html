@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stiilis — Персональный стилист для мужчин</title>
+<meta name="description" content="Персональный шопинг, полное обновление гардероба и подготовка к особым случаям — всё спланировано вплоть до размера, магазина и цены.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://stiilis.ee/ru/">
+<link rel="alternate" hreflang="et" href="https://stiilis.ee/">
+<link rel="alternate" hreflang="en" href="https://stiilis.ee/en/">
+<link rel="alternate" hreflang="ru" href="https://stiilis.ee/ru/">
+<link rel="alternate" hreflang="x-default" href="https://stiilis.ee/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stiilis">
+<meta property="og:title" content="Stiilis — Персональный стилист для мужчин">
+<meta property="og:description" content="Персональный шопинг, полное обновление гардероба и подготовка к особым случаям — всё спланировано вплоть до размера, магазина и цены.">
+<meta property="og:image" content="https://stiilis.ee/og-image.svg">
+<meta property="og:url" content="https://stiilis.ee/ru/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stiilis — Персональный стилист для мужчин">
+<meta name="twitter:description" content="Персональный шопинг, полное обновление гардероба и подготовка к особым случаям — всё спланировано вплоть до размера, магазина и цены.">
+<meta name="twitter:image" content="https://stiilis.ee/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cloth:#171C29;
+    --cloth-deep:#11151F;
+    --chalk:#E9E5D8;
+    --chalk-dim:#9A9789;
+    --drab:#7E7B69;
+    --wine:#7E2F3D;
+    --wine-lift:#9A3B4B;
+    --paper:#EFEBE1;
+    --ink:#20242F;
+
+    --display:"Instrument Serif",Georgia,serif;
+    --body:"Karla",system-ui,sans-serif;
+    --ticket:"Barlow Condensed",Arial Narrow,sans-serif;
+
+    --gut:clamp(20px,5vw,64px);
+    --maxw:1160px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cloth);
+    color:var(--chalk);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* twill — suiting cloth is a diagonal weave */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(45deg,rgba(233,229,216,.016) 0 1px,transparent 1px 5px);
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+  a{color:inherit}
+
+  .tag{
+    font-family:var(--ticket);text-transform:uppercase;letter-spacing:.22em;
+    font-size:12px;font-weight:500;color:var(--drab);
+  }
+  .chalkrule{border:0;border-top:1px dashed rgba(233,229,216,.28);margin:0}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(23,28,41,.88);backdrop-filter:blur(10px);
+       border-bottom:1px solid rgba(233,229,216,.12)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .mark{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.3em;font-size:15px;font-weight:600;text-decoration:none}
+  .mark span{color:var(--wine-lift)}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:13.5px;
+              text-decoration:none;color:var(--chalk-dim);transition:color .2s}
+  .navlinks a:hover{color:var(--chalk)}
+  .navlinks a.now{color:var(--chalk);border-bottom:1px solid var(--wine-lift);padding-bottom:2px}
+  .menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;
+             background:none;border:0;padding:0;cursor:pointer}
+  .menu-btn span{display:block;height:2px;width:100%;background:var(--chalk);transition:transform .25s,opacity .25s}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .langs{display:flex;gap:10px;align-items:center;margin-left:8px;padding-left:18px;border-left:1px solid rgba(233,229,216,.18)}
+  .langs a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;
+           text-decoration:none;color:var(--chalk-dim);transition:color .2s}
+  .langs a:hover{color:var(--chalk)}
+  .langs a.cur{color:var(--wine-lift);font-weight:600}
+  @media(max-width:720px){
+    .menu-btn{display:flex}
+    .navlinks{
+      position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--cloth-deep);border-bottom:1px solid rgba(233,229,216,.12);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:320px}
+    .navlinks a{padding:16px var(--gut);border-top:1px dashed rgba(233,229,216,.14)}
+    .navlinks a.now{border-bottom:0;padding-bottom:16px}
+    .langs{margin-left:0;padding:16px var(--gut);border-left:0;border-top:1px dashed rgba(233,229,216,.14)}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(64px,12vh,132px) 0 clamp(52px,8vh,84px)}
+  .hero h1{font-size:clamp(44px,8.4vw,86px);max-width:15ch;margin:22px 0 0}
+  .hero h1 em{font-style:italic;color:var(--wine-lift)}
+  @media(max-width:480px){.hero h1 .brk{display:block}}
+  .hero p.lede{margin-top:26px;max-width:56ch;color:#CFCBBE;font-size:clamp(16px,2vw,19px)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-block;font-family:var(--ticket);text-transform:uppercase;letter-spacing:.18em;
+    font-size:14px;font-weight:600;padding:15px 30px;text-decoration:none;border:1px solid transparent;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn-solid{background:var(--wine);color:var(--chalk)}
+  .btn-solid:hover{background:var(--wine-lift)}
+  .btn-line{border-color:rgba(233,229,216,.4);color:var(--chalk)}
+  .btn-line:hover{border-color:var(--chalk);background:rgba(233,229,216,.07)}
+  .heroline{margin-top:clamp(48px,8vh,80px)}
+  .heroline .tag{display:block;margin-bottom:14px}
+
+  /* ---------- generic section ---------- */
+  .sec{padding:clamp(64px,10vh,110px) 0}
+  .sec-head{margin-bottom:44px}
+  .sec-head h2{font-size:clamp(32px,5vw,52px);margin-top:14px;max-width:20ch}
+
+  /* ---------- premise ---------- */
+  .premise{background:var(--paper);color:var(--ink)}
+  .premise .tag{color:#6E6B5C}
+  .premise .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .premise p+p{margin-top:18px}
+  .premise .quote{
+    font-family:var(--display);font-size:clamp(26px,3.6vw,38px);line-height:1.18;
+    border-left:2px solid var(--wine);padding-left:24px;color:var(--ink);
+  }
+  @media(max-width:820px){.premise .cols{grid-template-columns:1fr}}
+
+  /* ---------- services : tailor's tickets ---------- */
+  .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.tickets{grid-template-columns:1fr}}
+  .ticket{
+    border:1px solid rgba(233,229,216,.22);padding:30px 26px 26px;display:flex;flex-direction:column;
+    background:rgba(233,229,216,.022);transition:border-color .25s,transform .25s,background .25s;
+  }
+  .ticket:hover{border-color:rgba(233,229,216,.5);background:rgba(233,229,216,.05);transform:translateY(-3px)}
+  .ticket .ref{display:flex;justify-content:space-between;align-items:baseline;
+               font-family:var(--ticket);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--drab)}
+  .ticket h3{font-size:30px;margin:16px 0 6px}
+  .ticket .who{color:var(--chalk-dim);font-size:15px;min-height:3em}
+  .ticket .price{font-family:var(--display);font-size:34px;margin:20px 0 4px}
+  .ticket .price small{font-family:var(--body);font-size:13px;color:var(--drab);letter-spacing:.04em}
+  .ticket ul{list-style:none;margin:20px 0 26px}
+  .ticket li{position:relative;padding-left:20px;margin-bottom:10px;font-size:15px;color:#CFCBBE}
+  .ticket li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:1px;background:var(--wine-lift)}
+  .ticket .btn{margin-top:auto;text-align:center}
+  .after-tickets{margin-top:28px;color:var(--chalk-dim);font-size:15.5px;max-width:62ch}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{padding:26px 24px 30px 0;border-top:1px dashed rgba(233,229,216,.3)}
+  .step .n{font-family:var(--ticket);font-size:12px;letter-spacing:.24em;color:var(--wine-lift);display:block;margin-bottom:14px}
+  .step h3{font-size:23px;margin-bottom:10px}
+  .step p{font-size:15px;color:var(--chalk-dim)}
+
+  /* ---------- about ---------- */
+  .about{background:var(--paper);color:var(--ink)}
+  .about .tag{color:#6E6B5C}
+  .about .cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .about h2{font-size:clamp(32px,5vw,50px)}
+  .about p+p{margin-top:18px}
+  .creds{margin-top:28px;border-top:1px dashed rgba(32,36,47,.35);padding-top:20px}
+  .creds div{display:flex;gap:14px;margin-bottom:9px;font-size:15px}
+  .creds b{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:12px;
+           color:#6E6B5C;font-weight:600;min-width:92px;padding-top:3px}
+  @media(max-width:820px){.about .cols{grid-template-columns:1fr}}
+
+  /* ---------- faq ---------- */
+  details{border-top:1px dashed rgba(233,229,216,.3);padding:20px 0}
+  details:last-of-type{border-bottom:1px dashed rgba(233,229,216,.3)}
+  summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(20px,2.6vw,25px);
+          display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--wine-lift);font-family:var(--body);font-size:22px;flex:none}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:14px;color:var(--chalk-dim);max-width:70ch;font-size:16px}
+
+  /* ---------- enquire ---------- */
+  .enquire{background:var(--cloth-deep)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .f-full{grid-column:1/-1}
+  @media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+  label{display:block;font-family:var(--ticket);text-transform:uppercase;letter-spacing:.18em;
+        font-size:12px;color:var(--drab);margin-bottom:8px}
+  input,select,textarea{
+    width:100%;background:transparent;border:1px solid rgba(233,229,216,.28);color:var(--chalk);
+    font-family:var(--body);font-size:16px;padding:13px 14px;border-radius:0;transition:border-color .2s;
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--drab) 50%),linear-gradient(135deg,var(--drab) 50%,transparent 50%);
+         background-position:calc(100% - 19px) 22px,calc(100% - 14px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+  select option{background:var(--cloth-deep);color:var(--chalk)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine-lift)}
+  textarea{min-height:130px;resize:vertical}
+  .form-note{margin-top:18px;font-size:14px;color:var(--drab)}
+  :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid var(--wine-lift);outline-offset:3px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid rgba(233,229,216,.14);padding:34px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer p,footer a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;color:var(--drab)}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--chalk)}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .ticket:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Stiilis</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navlinks" id="navlinks">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как это работает</a>
+      <a href="#about">О нас</a>
+      <a class="now" href="#enquire">Заявка</a>
+      <div class="langs">
+        <a href="/">ET</a>
+        <a href="/en/">EN</a>
+        <a href="/ru/" class="cur">RU</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Персональный стиль — мужская одежда</span>
+    <h1><span style="display:block; white-space:nowrap">Стиль <span style="color:var(--wine-lift)">нельзя</span> купить.</span><span style="display:block; white-space:nowrap">Но <span class="brk">с чего-то нужно <span style="color:var(--wine-lift)">начать</span>.</span></span></h1>
+    <p class="lede">Личный стиль — неудобная тема для многих мужчин. В Stiilis мы покажем вам, в теории и на практике, как выбор одежды может обогатить и стать частью вашей повседневной жизни.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#enquire">Записаться на консультацию</a>
+      <a class="btn btn-line" href="#process">Как это работает</a>
+    </div>
+    <div class="heroline">
+      <span class="tag">Онлайн, по всему миру</span>
+      <hr class="chalkrule">
+    </div>
+  </div>
+</header>
+
+<section class="sec premise rv">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="tag">Суть</span>
+        <p class="quote" style="margin-top:16px">Самые стильно одетые мужчины никогда особо не интересовались модой.</p>
+      </div>
+      <div>
+        <p>Их интересовало что-то другое — их работа, окружение, увлечения — и они носили одни и те же немногие хорошие вещи, занимаясь этим. Одежда обретала характер, потому что была частью их жизни. Это то, что ни один магазин вам не продаст.</p>
+        <p>Реклама работает в обратную сторону. Купи пиджак и стань этим человеком: гонщиком, профессором, тем, кем ты хотел бы быть. Это костюм, и все это видят. У вас уже есть жизнь. Одежда должна её дополнять, а не заменять.</p>
+        <p>Именно здесь на помощь приходит Stiilis. Мы определяем, что подходит именно вам — в вашей жизни, в рамках вашего бюджета — и находим решение, подобранное под ваши потребности и желания.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Услуги</span>
+      <h2>Три способа начать.</h2>
+    </div>
+    <div class="tickets rv">
+
+      <article class="ticket">
+        <div class="ref"><span>Реф. 01</span><span>Опыт</span></div>
+        <h3>Персональный шопинг</h3>
+        <p class="who">Для мужчин, у которых гардероб в целом уже сформирован и нужен скорее взгляд эксперта, чем полная перестройка.</p>
+        <div class="price">€120</div>
+        <ul>
+          <li>Проводится в Таллинне</li>
+          <li>Письменный план гардероба для дальнейшей работы</li>
+          <li>2,5 часа персонального шопинга</li>
+          <li>Магазины на ваш выбор</li>
+          <li>Профессиональные рекомендации по посадке, цвету и пропорциям</li>
+        </ul>
+        <a class="btn btn-line" href="#enquire">Записаться на персональный шопинг</a>
+      </article>
+
+      <article class="ticket">
+        <div class="ref"><span>Реф. 02</span><span>Полное преображение</span></div>
+        <h3>Полная капсульная перестройка гардероба</h3>
+        <p class="who">Наша полная услуга по стилю. Для мужчин, которые хотят полностью перестроить гардероб, лучше понять, что им подходит, или по-настоящему изменить свой образ.</p>
+        <div class="price">€150</div>
+        <ul>
+          <li>Полный разбор существующего гардероба, вещь за вещью</li>
+          <li>Решение по каждой вещи: оставить, переделать или заменить</li>
+          <li>Капсульный план, построенный на том, что уже работает</li>
+          <li>Список покупок только для недостающего</li>
+          <li>Месяц последующей поддержки</li>
+        </ul>
+        <a class="btn btn-solid" href="#enquire">Записаться на перестройку</a>
+      </article>
+
+      <article class="ticket">
+        <div class="ref"><span>Реф. 03</span><span>Разовое</span></div>
+        <h3>Особый случай</h3>
+        <p class="who">Одно событие, один образ, сделанный правильно. Свадьбы, дресс-код black tie, первый важный ужин.</p>
+        <div class="price">€60</div>
+        <ul>
+          <li>Что на самом деле означает дресс-код</li>
+          <li>Полный образ вплоть до обуви</li>
+          <li>Купить или взять напрокат — расчёт по обоим вариантам</li>
+          <li>Где купить это в вашем городе</li>
+          <li>Список правок для портного</li>
+          <li>Финальная проверка перед событием</li>
+        </ul>
+        <a class="btn btn-line" href="#enquire">Записаться на особый случай</a>
+      </article>
+
+    </div>
+    <p class="after-tickets rv">Уже работали с нами? Сезонные обновления обходятся на 50% дешевле, дважды в год — короткий созвон и обновлённый список по мере смены погоды и вашего гардероба.</p>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Как это работает</span>
+      <h2>Четыре шага, около двух недель.</h2>
+    </div>
+    <div class="steps rv">
+      <div class="step">
+        <span class="n">Шаг 01</span>
+        <h3>Обсуждение</h3>
+        <p>Узнаём ваши мерки, бюджет и цели, чтобы подготовиться к следующему шагу.</p>
+      </div>
+      <div class="step">
+        <span class="n">Шаг 02</span>
+        <h3>Консультация</h3>
+        <p>45-минутный видеозвонок. Мы спрашиваем, что вы на самом деле носите, чего избегаете и что у вас никогда не получалось сочетать.</p>
+      </div>
+      <div class="step">
+        <span class="n">Шаг 03</span>
+        <h3>План</h3>
+        <p>Письменный план и подробный список покупок — каждая вещь названа, с размером, ценой и ссылкой, где её купить.</p>
+      </div>
+      <div class="step">
+        <span class="n">Шаг 04</span>
+        <h3>Итоговая консультация</h3>
+        <p>Вторая, бесплатная консультация, на которой мы разбираем, что пришло. Что подходит, что вернуть, и любые другие вопросы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <span class="tag">О нас</span>
+        <h2 style="margin-top:14px">Давайте получать от этого удовольствие.</h2>
+      </div>
+      <div class="rv">
+        <p>Привет, я Эрвин.</p>
+        <p>Я руковожу Stiilis — персональной стилистической службой для мужчин, базирующейся в Таллинне и работающей онлайн по всей Европе.</p>
+        <p>Мне нравится помогать мужчинам выглядеть и чувствовать себя на миллион.</p>
+        <p>Мода — это вид искусства, с которым нам (не)посчастливилось сталкиваться каждый день.</p>
+        <p>Почему бы не наслаждаться этим?</p>
+        <div class="creds">
+          <div><b>Фокус</b><span>Классическая и современная мужская одежда, пошив, посадка</span></div>
+          <div><b>Формат</b><span>Видеоконсультация и письменный план, всё онлайн</span></div>
+          <div><b>Локация</b><span>Таллинн, Эстония — работаем на международном уровне</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Вопросы</span>
+      <h2>Перед тем как записаться.</h2>
+    </div>
+    <div class="rv">
+      <details>
+        <summary>Нужен ли мне большой бюджет?</summary>
+        <p>Нет. Если бы мы не могли помочь вам доступно по цене, нас бы уже не было. К тому же мода не вознаграждает того, у кого самый толстый кошелёк.</p>
+      </details>
+      <details>
+        <summary>Нужно ли присылать свои фотографии?</summary>
+        <p>Фотографии вашей одежды — да, нам нужно видеть, что у вас уже есть. Фото в некоторых из этих образов сильно помогают с посадкой и пропорциями, но это необязательно, и они остаются только у нас. Одних мерок достаточно для работы.</p>
+      </details>
+      <details>
+        <summary>Что если план мне не понравится?</summary>
+        <p>Сообщите нам, и мы его доработаем — это входит в услугу, а не является доплатой. План полезен только тогда, когда вы действительно будете его носить, поэтому обратная связь — часть процесса, а не жалоба.</p>
+      </details>
+      <details>
+        <summary>Можете ли вы работать с магазинами в моей стране?</summary>
+        <p>Да. Скажите, где вы находитесь и где уже привыкли покупать, и список составляется из того, что можно реально заказать и вернуть без уплаты таможенных пошлин.</p>
+      </details>
+      <details>
+        <summary>Какую услугу мне выбрать?</summary>
+        <p>Если вы не уверены, какая услуга вам подходит, мы поможем определиться, исходя из ваших потребностей и предпочтений. Возможно, вам нужно что-то, чего нет в списке. Мы здесь, чтобы помочь найти лучшее решение для ваших задач по стилю.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec enquire" id="enquire">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Заявка</span>
+      <h2>Расскажите, с чем вы работаете.</h2>
+      <p style="margin-top:16px;color:var(--chalk-dim);max-width:56ch">Каждый случай индивидуален. Свяжитесь с нами, и мы найдём решение.</p>
+    </div>
+
+    <form id="enquiry-form" class="rv" action="https://formspree.io/f/maewjbel" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry from STIILIS website (RU)">
+      <input type="hidden" name="language" value="Russian">
+      <div class="form-grid">
+        <div>
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div>
+          <label for="email">Эл. почта</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div>
+          <label for="service">Что вам нужно</label>
+          <select id="service" name="service">
+            <option>Пока не уверен</option>
+            <option>Персональный шопинг</option>
+            <option>Полная капсульная перестройка гардероба</option>
+            <option>Особый случай — одно событие</option>
+          </select>
+        </div>
+        <div>
+          <label for="city">Город</label>
+          <input id="city" name="city" type="text" placeholder="Где вы будете делать покупки">
+        </div>
+        <div class="f-full">
+          <label for="message">Какая ситуация</label>
+          <textarea id="message" name="message" placeholder="Что вы носите сейчас, что не работает, примерно сколько готовы потратить, срок, к которому нужно успеть, и любые другие вопросы."></textarea>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-solid" type="submit">Отправить заявку</button>
+      </div>
+      <p class="form-note">Или напишите напрямую — info@stiilis.ee</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Stiilis — Персональный стилист для мужчин</p>
+    <p><a href="#top">Наверх</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+var menuBtn = document.getElementById('menu-btn');
+var navLinks = document.getElementById('navlinks');
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', function() {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+var enquiryForm = document.getElementById('enquiry-form');
+if (enquiryForm) {
+  enquiryForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    var form = event.currentTarget;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      if (response.ok) {
+        window.location.href = 'thanks.html';
+      } else {
+        alert('При отправке заявки произошла ошибка. Пожалуйста, попробуйте снова.');
+      }
+    }).catch(function() {
+      alert('При отправке заявки произошла ошибка. Пожалуйста, попробуйте снова.');
+    });
+  });
+}
+</script>
+</body>
+</html>

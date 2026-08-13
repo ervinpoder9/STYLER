@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stiilis — Enquiry sent</title>
+  <meta name="description" content="Thanks for getting in touch with STIILIS.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://stiilis.ee/en/thanks.html">
+  <link rel="alternate" hreflang="et" href="https://stiilis.ee/thanks.html">
+  <link rel="alternate" hreflang="en" href="https://stiilis.ee/en/thanks.html">
+  <link rel="alternate" hreflang="ru" href="https://stiilis.ee/ru/thanks.html">
+  <link rel="alternate" hreflang="x-default" href="https://stiilis.ee/thanks.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cloth:#171C29;
+      --cloth-deep:#11151F;
+      --chalk:#E9E5D8;
+      --chalk-dim:#9A9789;
+      --drab:#7E7B69;
+      --wine:#7E2F3D;
+      --wine-lift:#9A3B4B;
+      --paper:#EFEBE1;
+      --ink:#20242F;
+      --display:"Instrument Serif",Georgia,serif;
+      --body:"Karla",system-ui,sans-serif;
+      --ticket:"Barlow Condensed",Arial Narrow,sans-serif;
+      --gut:clamp(20px,5vw,64px);
+      --maxw:760px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%}
+    body{
+      background:radial-gradient(circle at top, rgba(126,47,61,.32), transparent 40%), var(--cloth);
+      color:var(--chalk);
+      font-family:var(--body);
+      font-size:17px;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:clamp(52px,10vh,128px) var(--gut);
+    }
+
+    .card{
+      background:rgba(17,21,31,.82);
+      border:1px solid rgba(233,229,216,.16);
+      box-shadow:0 28px 60px rgba(0,0,0,.22);
+      padding:clamp(28px,5vw,52px);
+    }
+
+    .tag{
+      font-family:var(--ticket);
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-size:12px;
+      font-weight:600;
+      color:var(--drab);
+      display:inline-block;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-family:var(--display);
+      font-size:clamp(42px,7vw,72px);
+      line-height:1.02;
+      letter-spacing:-.03em;
+      font-weight:400;
+      margin-bottom:16px;
+    }
+
+    h1 em{font-style:italic;color:var(--wine-lift)}
+
+    p{
+      color:#D0CCBE;
+      max-width:32ch;
+      font-size:clamp(17px,2vw,19px);
+    }
+
+    .meta{
+      margin-top:28px;
+      padding-top:18px;
+      border-top:1px dashed rgba(233,229,216,.22);
+      color:var(--chalk-dim);
+      max-width:52ch;
+      font-size:15px;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      font-family:var(--ticket);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:14px;
+      font-weight:600;
+      padding:15px 28px;
+      text-decoration:none;
+      border:1px solid transparent;
+      transition:background .2s,color .2s,border-color .2s;
+    }
+
+    .btn-solid{background:var(--wine);color:var(--chalk)}
+    .btn-solid:hover{background:var(--wine-lift)}
+
+    .btn-line{border-color:rgba(233,229,216,.4);color:var(--chalk)}
+    .btn-line:hover{border-color:var(--chalk);background:rgba(233,229,216,.07)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <span class="tag">Enquiry sent</span>
+      <h1>Thanks. We’ll take it from here.</h1>
+      <p>Your message is in and we’ll reply within two days with a clear answer on how we can be of help.</p>
+      <div class="meta">If you’d prefer, you can also email directly at info@stiilis.ee and we’ll respond there instead.</div>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="index.html">Return to the site</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

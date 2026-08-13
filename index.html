@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stiilis — Personal styling for men</title>
-<meta name="description" content="Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
+<title>Stiilis — Personaalne stiilinõustamine meestele</title>
+<meta name="description" content="Personaalne šoppamine, garderoobi täielik uuendus ja üksikute sündmuste stiil — kõik planeeritud suuruse, poe ja hinnani täpselt.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://stiilis.ee/">
+<link rel="alternate" hreflang="et" href="https://stiilis.ee/">
+<link rel="alternate" hreflang="en" href="https://stiilis.ee/en/">
+<link rel="alternate" hreflang="ru" href="https://stiilis.ee/ru/">
+<link rel="alternate" hreflang="x-default" href="https://stiilis.ee/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stiilis">
-<meta property="og:title" content="Stiilis — Personal styling for men">
-<meta property="og:description" content="Personal styling for men. Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
+<meta property="og:title" content="Stiilis — Personaalne stiilinõustamine meestele">
+<meta property="og:description" content="Personaalne šoppamine, garderoobi täielik uuendus ja üksikute sündmuste stiil — kõik planeeritud suuruse, poe ja hinnani täpselt.">
 <meta property="og:image" content="https://stiilis.ee/og-image.svg">
 <meta property="og:url" content="https://stiilis.ee/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stiilis — Personal styling for men">
-<meta name="twitter:description" content="Personal styling for men. Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
+<meta name="twitter:title" content="Stiilis — Personaalne stiilinõustamine meestele">
+<meta name="twitter:description" content="Personaalne šoppamine, garderoobi täielik uuendus ja üksikute sündmuste stiil — kõik planeeritud suuruse, poe ja hinnani täpselt.">
 <meta name="twitter:image" content="https://stiilis.ee/og-image.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +89,11 @@
   .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-btn.open span:nth-child(2){opacity:0}
   .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .langs{display:flex;gap:10px;align-items:center;margin-left:8px;padding-left:18px;border-left:1px solid rgba(233,229,216,.18)}
+  .langs a{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;
+           text-decoration:none;color:var(--chalk-dim);transition:color .2s}
+  .langs a:hover{color:var(--chalk)}
+  .langs a.cur{color:var(--wine-lift);font-weight:600}
   @media(max-width:720px){
     .menu-btn{display:flex}
     .navlinks{
@@ -91,9 +101,10 @@
       background:var(--cloth-deep);border-bottom:1px solid rgba(233,229,216,.12);
       max-height:0;overflow:hidden;transition:max-height .3s ease;
     }
-    .navlinks.open{max-height:260px}
+    .navlinks.open{max-height:320px}
     .navlinks a{padding:16px var(--gut);border-top:1px dashed rgba(233,229,216,.14)}
     .navlinks a.now{border-bottom:0;padding-bottom:16px}
+    .langs{margin-left:0;padding:16px var(--gut);border-left:0;border-top:1px dashed rgba(233,229,216,.14)}
   }
 
   /* ---------- hero ---------- */
@@ -223,29 +234,34 @@
 <nav class="nav">
   <div class="wrap">
     <a class="mark" href="#top">Stiilis</a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Ava menüü">
       <span></span><span></span><span></span>
     </button>
     <div class="navlinks" id="navlinks">
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#about">About</a>
-      <a class="now" href="#enquire">Enquire</a>
+      <a href="#services">Teenused</a>
+      <a href="#process">Kuidas see käib</a>
+      <a href="#about">Minust</a>
+      <a class="now" href="#enquire">Küsi pakkumist</a>
+      <div class="langs">
+        <a href="/" class="cur">ET</a>
+        <a href="/en/">EN</a>
+        <a href="/ru/">RU</a>
+      </div>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag">Personal styling — Menswear</span>
-    <h1><span style="display:block; white-space:nowrap">Style <span style="color:var(--wine-lift)">isn't</span> bought.</span><span style="display:block; white-space:nowrap">But it has to start <span class="brk"><span style="color:var(--wine-lift)">somewhere</span>.</span></span></h1>
-    <p class="lede">Personal style is an uncomfortable topic for many men. At Stiilis we will show you, in theory and practice, how clothing choices can exist within and refine your daily life.</p>
+    <span class="tag">Personaalne stiilinõustamine — meestemood</span>
+    <h1><span style="display:block; white-space:nowrap">Stiili <span style="color:var(--wine-lift)">ei osteta</span>.</span><span style="display:block; white-space:nowrap">Aga <span class="brk">millestki tuleb <span style="color:var(--wine-lift)">alustada</span>.</span></span></h1>
+    <p class="lede">Isiklik stiil on paljude meeste jaoks ebamugav teema. Stiilis näitab sulle nii teoorias kui praktikas, kuidas riietusvalikud saavad olla osa sinu igapäevaelust ja seda rikastada.</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="#enquire">Book a consultation</a>
-      <a class="btn btn-line" href="#process">See how it works</a>
+      <a class="btn btn-solid" href="#enquire">Broneeri konsultatsioon</a>
+      <a class="btn btn-line" href="#process">Vaata, kuidas see käib</a>
     </div>
     <div class="heroline">
-      <span class="tag">Online, worldwide</span>
+      <span class="tag">Veebis, üle maailma</span>
       <hr class="chalkrule">
     </div>
   </div>
@@ -255,13 +271,13 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="tag">The premise</span>
-        <p class="quote" style="margin-top:16px">The best-dressed men were never especially interested in fashion.</p>
+        <span class="tag">Lähtekoht</span>
+        <p class="quote" style="margin-top:16px">Kõige paremini riietatud mehed pole kunagi moest eriti huvitunud.</p>
       </div>
       <div>
-        <p>They were interested in something else — their work, their surroundings, their hobbies — and they wore the same few good things while they did it. The clothes picked up character by being present for a life. That's the part no shop sells you.</p>
-        <p>Advertising works the other way round. Buy the jacket and become the man: the racing driver, the professor, the person you'd rather be. It's a costume, and everyone can tell. You already have a life. The clothes should complement it, not replace it.</p>
-        <p>That is where Stiilis comes in. We work out what suits you, in your life, at your budget, and find you a solution, tailored to your needs and wants.</p>
+        <p>Neid huvitas hoopis midagi muud — nende töö, ümbrus, hobid — ja nad kandsid samu häid asju, tehes seda kõike. Riided said oma karakteri läbi elatud elu. See on osa, mida ükski pood sulle ei müü.</p>
+        <p>Reklaam töötab vastupidi. Osta pintsak ja saa selleks meheks: rallisõitja, professor, keegi, kes sa pigem oleksid. See on kostüüm ja kõik saavad sellest aru. Sul on juba elu olemas. Riided peaksid seda täiendama, mitte asendama.</p>
+        <p>Siin tulebki mängu Stiilis. Selgitame välja, mis sulle sobib — sinu elus, sinu eelarvega — ja leiame lahenduse, mis on kohandatud just sinu vajadustele ja soovidele.</p>
       </div>
     </div>
   </div>
@@ -270,88 +286,88 @@
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="tag">Services</span>
-      <h2>Three ways in.</h2>
+      <span class="tag">Teenused</span>
+      <h2>Kolm võimalust alustada.</h2>
     </div>
     <div class="tickets rv">
 
       <article class="ticket">
-        <div class="ref"><span>Ref. 01</span><span>Experience</span></div>
-        <h3>Personal Shopping</h3>
-        <p class="who">For men whose wardrobe is mostly there and needs an expert eye rather than a rebuild.</p>
+        <div class="ref"><span>Ref. 01</span><span>Kogemus</span></div>
+        <h3>Personaalne šoppamine</h3>
+        <p class="who">Meestele, kelle garderoob on suures osas olemas ja vajab pigem eksperdipilku kui täielikku ümberehitust.</p>
         <div class="price">€120</div>
         <ul>
-          <li>Based in Tallinn</li>
-          <li>A written wardrobe plan to work from</li>
-          <li>2.5 hours of personalized shopping time</li>
-          <li>Stores of your choice</li>
-          <li>Professional guidance on fit, colour and proportion</li>
+          <li>Toimub Tallinnas</li>
+          <li>Kirjalik garderoobiplaan, millest lähtuda</li>
+          <li>2,5 tundi personaalset šoppamisaega</li>
+          <li>Sinu valitud poed</li>
+          <li>Professionaalne nõustamine istuvuse, värvi ja proportsioonide osas</li>
         </ul>
-        <a class="btn btn-line" href="#enquire">Book the Shopping</a>
+        <a class="btn btn-line" href="#enquire">Broneeri šoppamine</a>
       </article>
 
       <article class="ticket">
-        <div class="ref"><span>Ref. 02</span><span>Complete overhaul</span></div>
-        <h3>Full Capsule Wardrobe Redesign</h3>
-        <p class="who">Our full styling service. For men who want the wardrobe rebuilt completely, a clearer sense of what suits them, or a genuine change of image.</p>
+        <div class="ref"><span>Ref. 02</span><span>Täielik uuendus</span></div>
+        <h3>Terve kapselgarderoobi ülesehitus</h3>
+        <p class="who">Meie põhjalikem stiiliteenus. Meestele, kes soovivad garderoobi täielikult üles ehitada, selgemat arusaama sellest, mis neile sobib, või tõelist imagomuutust.</p>
         <div class="price">€150</div>
         <ul>
-          <li>Full audit of your existing wardrobe, piece by piece</li>
-          <li>Keep, alter, or replace call on every item</li>
-          <li>A capsule plan built around what already works</li>
-          <li>Shopping list only for the gaps</li>
-          <li>One month of follow-up</li>
+          <li>Olemasoleva garderoobi põhjalik ülevaatus, ese-esemelt</li>
+          <li>Otsus iga eseme kohta: jäta, lase muuta või asenda</li>
+          <li>Kapselplaan, mis lähtub sellest, mis juba töötab</li>
+          <li>Ostunimekiri ainult puuduvate asjade jaoks</li>
+          <li>Üks kuu järelkonsultatsioone</li>
         </ul>
-        <a class="btn btn-solid" href="#enquire">Book the Redesign</a>
+        <a class="btn btn-solid" href="#enquire">Broneeri ülesehitus</a>
       </article>
 
       <article class="ticket">
-        <div class="ref"><span>Ref. 03</span><span>One-off</span></div>
-        <h3>The Occasion</h3>
-        <p class="who">One event, one outfit, done properly. Weddings, black tie, a first big dinner.</p>
+        <div class="ref"><span>Ref. 03</span><span>Ühekordne</span></div>
+        <h3>Sündmus</h3>
+        <p class="who">Üks sündmus, üks komplekt, korralikult tehtud. Pulmad, õhtuülikonna üritused, esimene suur õhtusöök.</p>
         <div class="price">€60</div>
         <ul>
-          <li>What the dress code actually means</li>
-          <li>A complete outfit to the shoes</li>
-          <li>Buy or hire, costed both ways</li>
-          <li>Where to buy it in your city</li>
-          <li>Alteration list for the tailor</li>
-          <li>Final check before the day</li>
+          <li>Mida riietuskood tegelikult tähendab</li>
+          <li>Terviklik komplekt kuni jalatsiteni</li>
+          <li>Osta või rendi — hinnad mõlemal juhul</li>
+          <li>Kust seda sinu linnas osta</li>
+          <li>Muudatuste nimekiri rätsepale</li>
+          <li>Viimane ülevaatus enne sündmust</li>
         </ul>
-        <a class="btn btn-line" href="#enquire">Book the Occasion</a>
+        <a class="btn btn-line" href="#enquire">Broneeri sündmuseks</a>
       </article>
 
     </div>
-    <p class="after-tickets rv">Already worked together? Seasonal updates run at 50% off, twice a year — a short call and a revised list as the weather and your wardrobe change.</p>
+    <p class="after-tickets rv">Oled meiega juba koostööd teinud? Hooajalised uuendused maksavad 50% soodsamalt, kaks korda aastas — lühike kõne ja uuendatud nimekiri, kui ilm ja su garderoob muutuvad.</p>
   </div>
 </section>
 
 <section class="sec" id="process">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="tag">How it works</span>
-      <h2>Four steps, about two weeks.</h2>
+      <span class="tag">Kuidas see käib</span>
+      <h2>Neli sammu, umbes kaks nädalat.</h2>
     </div>
     <div class="steps rv">
       <div class="step">
-        <span class="n">Step 01</span>
-        <h3>Discussion</h3>
-        <p>We find out your measurements, budget and goals, to prepare for the next step.</p>
+        <span class="n">Samm 01</span>
+        <h3>Vestlus</h3>
+        <p>Selgitame välja sinu mõõdud, eelarve ja eesmärgid, et valmistuda järgmiseks sammuks.</p>
       </div>
       <div class="step">
-        <span class="n">Step 02</span>
-        <h3>Consultation</h3>
-        <p>A 45-minute video call. We ask what you actually wear, what you avoid, and what you've never been able to make work.</p>
+        <span class="n">Samm 02</span>
+        <h3>Konsultatsioon</h3>
+        <p>45-minutiline videokõne. Küsime, mida sa tegelikult kannad, millest hoidud eemale ja mis pole sul kunagi tööle hakanud.</p>
       </div>
       <div class="step">
-        <span class="n">Step 03</span>
-        <h3>The plan</h3>
-        <p>A written plan and an itemised shopping list — every piece named, sized, priced, and linked to somewhere you can buy it.</p>
+        <span class="n">Samm 03</span>
+        <h3>Plaan</h3>
+        <p>Kirjalik plaan ja detailne ostunimekiri — iga ese nimetatud, suurusega, hinnaga ja lingiga, kust seda osta.</p>
       </div>
       <div class="step">
-        <span class="n">Step 04</span>
-        <h3>Follow-up</h3>
-        <p>A second free of charge consultation, where we go through what arrived. What fits, what goes back, and any other questions.</p>
+        <span class="n">Samm 04</span>
+        <h3>Järelkonsultatsioon</h3>
+        <p>Teine, tasuta järelkonsultatsioon, kus vaatame üle, mis kohale jõudis. Mis sobib, mis läheb tagasi, ja kõik muud küsimused.</p>
       </div>
     </div>
   </div>
@@ -361,19 +377,19 @@
   <div class="wrap">
     <div class="cols">
       <div class="rv">
-        <span class="tag">About</span>
-        <h2 style="margin-top:14px">Let's enjoy this.</h2>
+        <span class="tag">Minust</span>
+        <h2 style="margin-top:14px">Naudime seda koos.</h2>
       </div>
       <div class="rv">
-        <p>Hi, I'm Ervin.</p>
-        <p>I run Stiilis, a personal styling service for men, based in Tallinn and working online across Europe.</p>
-        <p>I'm interested in helping men look and feel like a million bucks.</p>
-        <p>Fashion is an art form that we are (un)lucky enough to experience daily.</p>
-        <p>Why not enjoy it?</p>
+        <p>Tere, mina olen Ervin.</p>
+        <p>Juhin Stiilist, personaalset stiiliteenust meestele, mis asub Tallinnas ja tegutseb veebi vahendusel üle Euroopa.</p>
+        <p>Mind huvitab aidata meestel näha välja ja tunda end miljon dollarit väärt.</p>
+        <p>Mood on kunstivorm, mida meil on (eba)õnne kogeda iga päev.</p>
+        <p>Miks mitte seda nautida?</p>
         <div class="creds">
-          <div><b>Focus</b><span>Classic and contemporary menswear, tailoring, fit</span></div>
-          <div><b>Format</b><span>Video consultation and written plan, delivered online</span></div>
-          <div><b>Based</b><span>Tallinn, Estonia — working internationally</span></div>
+          <div><b>Fookus</b><span>Klassikaline ja kaasaegne meestemood, õmblustööd, istuvus</span></div>
+          <div><b>Formaat</b><span>Videokonsultatsioon ja kirjalik plaan, edastatud veebis</span></div>
+          <div><b>Asukoht</b><span>Tallinn, Eesti — tegutseb rahvusvaheliselt</span></div>
         </div>
       </div>
     </div>
@@ -383,29 +399,29 @@
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="tag">Questions</span>
-      <h2>Before you book.</h2>
+      <span class="tag">Küsimused</span>
+      <h2>Enne broneerimist.</h2>
     </div>
     <div class="rv">
       <details>
-        <summary>Do I need a big budget?</summary>
-        <p>No. If we couldn't help you in an affordable way, we would be out of business. Plus, fashion does NOT reward the one with the fattest wallet.</p>
+        <summary>Kas mul on vaja suurt eelarvet?</summary>
+        <p>Ei. Kui me ei suudaks sind taskukohaselt aidata, poleks meid enam olemas. Pealegi ei premeeri mood kõige paksema rahakotiga inimest.</p>
       </details>
       <details>
-        <summary>Do I have to send photos of myself?</summary>
-        <p>Photos of your clothes, yes — we need to see what you already own. Photos of you in a few of those outfits help a great deal with fit and proportion, but they're optional and they go no further than us. Measurements alone are enough to work with.</p>
+        <summary>Kas ma pean saatma fotosid endast?</summary>
+        <p>Fotod oma riietest küll — peame nägema, mis sul juba olemas on. Fotod sinust mõnes neist riietest aitavad palju istuvuse ja proportsioonide hindamisel, kuid need on vabatahtlikud ja jäävad ainult meie vahele. Ainuüksi mõõtudest piisab tööks.</p>
       </details>
       <details>
-        <summary>What if I don't like the plan?</summary>
-        <p>Tell us and we'll revise it — that's included, not an extra. The plan is only useful if you'll actually wear it, so pushing back is part of the process rather than a complaint.</p>
+        <summary>Mis siis, kui plaan mulle ei meeldi?</summary>
+        <p>Anna teada ja me muudame seda — see kuulub teenuse hulka, mitte lisatasu eest. Plaanist on kasu ainult siis, kui sa seda tegelikult kannad, seega tagasiside andmine on osa protsessist, mitte kaebus.</p>
       </details>
       <details>
-        <summary>Can you work with shops in my country?</summary>
-        <p>Yes. Tell us where you are and where you already shop, and the list is built from what you can actually order and return without paying customs on it.</p>
+        <summary>Kas saate töötada minu riigi poodidega?</summary>
+        <p>Jah. Anna teada, kus sa asud ja kust sa juba ostad, ning nimekiri koostatakse sellest, mida saad tegelikult tellida ja tagastada ilma tollimaksudeta.</p>
       </details>
       <details>
-        <summary>What service should I choose?</summary>
-        <p>If you are not sure which service is right for you, we can help you decide based on your needs and preferences. It is possible that you need something that is not on the list. We are here to assist you in finding the best solution for your styling needs.</p>
+        <summary>Millise teenuse peaksin valima?</summary>
+        <p>Kui sa ei ole kindel, milline teenus sulle sobib, aitame sul otsustada lähtuvalt sinu vajadustest ja eelistustest. Võimalik, et sul on vaja midagi, mida nimekirjas ei ole. Oleme siin, et aidata sul leida parim lahendus sinu stiilivajadustele.</p>
       </details>
     </div>
   </div>
@@ -414,52 +430,53 @@
 <section class="sec enquire" id="enquire">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="tag">Enquire</span>
-      <h2>Tell us what you're working with.</h2>
-      <p style="margin-top:16px;color:var(--chalk-dim);max-width:56ch">Every case is different. Contact us and we will work out a solution.</p>
+      <span class="tag">Küsi pakkumist</span>
+      <h2>Räägi meile, millega sul tegu on.</h2>
+      <p style="margin-top:16px;color:var(--chalk-dim);max-width:56ch">Iga juhtum on erinev. Võta meiega ühendust ja leiame lahenduse.</p>
     </div>
 
     <form id="enquiry-form" class="rv" action="https://formspree.io/f/maewjbel" method="POST">
-      <input type="hidden" name="_subject" value="New enquiry from STIILIS website">
+      <input type="hidden" name="_subject" value="New enquiry from STIILIS website (ET)">
+      <input type="hidden" name="language" value="Estonian">
       <div class="form-grid">
         <div>
-          <label for="name">Name</label>
+          <label for="name">Nimi</label>
           <input id="name" name="name" type="text" required>
         </div>
         <div>
-          <label for="email">Email</label>
+          <label for="email">E-post</label>
           <input id="email" name="email" type="email" required>
         </div>
         <div>
-          <label for="service">What do you need</label>
+          <label for="service">Mida sa vajad</label>
           <select id="service" name="service">
-            <option>Not sure yet</option>
-            <option>Personal Shopping</option>
-            <option>Full Capsule Wardrobe Redesign</option>
-            <option>The Occasion — one event</option>
+            <option>Pole veel kindel</option>
+            <option>Personaalne šoppamine</option>
+            <option>Terve kapselgarderoobi ülesehitus</option>
+            <option>Sündmus — üks üritus</option>
           </select>
         </div>
         <div>
-          <label for="city">City</label>
-          <input id="city" name="city" type="text" placeholder="Where you'll be shopping">
+          <label for="city">Linn</label>
+          <input id="city" name="city" type="text" placeholder="Kus sa šoppama hakkad">
         </div>
         <div class="f-full">
-          <label for="message">What's the situation</label>
-          <textarea id="message" name="message" placeholder="What you wear now, what isn't working, roughly what you'd want to spend, a deadline you're working to, and any other enquiries."></textarea>
+          <label for="message">Milline on olukord</label>
+          <textarea id="message" name="message" placeholder="Mida sa praegu kannad, mis ei toimi, umbkaudu kui palju sooviksid kulutada, tähtaeg, millega arvestad, ja muud küsimused."></textarea>
         </div>
       </div>
       <div class="cta-row">
-        <button class="btn btn-solid" type="submit">Send enquiry</button>
+        <button class="btn btn-solid" type="submit">Saada päring</button>
       </div>
-      <p class="form-note">Or email directly — info@stiilis.ee</p>
+      <p class="form-note">Või kirjuta otse — info@stiilis.ee</p>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Stiilis — Personal styling for men</p>
-    <p><a href="#top">Back to top</a></p>
+    <p>Stiilis — Personaalne stiilinõustamine meestele</p>
+    <p><a href="#top">Tagasi üles</a></p>
   </div>
 </footer>
 
@@ -507,10 +524,10 @@ if (enquiryForm) {
       if (response.ok) {
         window.location.href = 'thanks.html';
       } else {
-        alert('There was a problem sending your enquiry. Please try again.');
+        alert('Päringu saatmisel tekkis viga. Palun proovi uuesti.');
       }
     }).catch(function() {
-      alert('There was a problem sending your enquiry. Please try again.');
+      alert('Päringu saatmisel tekkis viga. Palun proovi uuesti.');
     });
   });
 }
