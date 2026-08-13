@@ -25,6 +25,38 @@
 <meta name="twitter:description" content="Personal styling for men. Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.">
 <meta name="twitter:image" content="https://stiilis.ee/og-image.png">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://stiilis.ee/#business",
+  "name": "Stiilis",
+  "url": "https://stiilis.ee/en/",
+  "inLanguage": "en",
+  "image": "https://stiilis.ee/og-image.png",
+  "description": "Personal shopping, full wardrobe redesigns and one-off occasions, planned down to the size, the shop and the price.",
+  "email": "info@stiilis.ee",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tallinn",
+    "addressCountry": "EE"
+  },
+  "areaServed": ["EE", { "@type": "Place", "name": "Europe" }],
+  "availableLanguage": ["et", "en", "ru"],
+  "priceRange": "€60–€150",
+  "sameAs": ["https://share.google/8YuwdQq6C9BUhh5LU"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personal Shopping" }, "price": "120", "priceCurrency": "EUR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full Capsule Wardrobe Redesign" }, "price": "150", "priceCurrency": "EUR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Occasion" }, "price": "60", "priceCurrency": "EUR" }
+    ]
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,7 +66,7 @@
     --cloth-deep:#11151F;
     --chalk:#E9E5D8;
     --chalk-dim:#9A9789;
-    --drab:#7E7B69;
+    --drab:#898672;
     --wine:#7E2F3D;
     --wine-lift:#9A3B4B;
     --paper:#EFEBE1;
@@ -50,6 +82,7 @@
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  section[id],header[id]{scroll-margin-top:86px}
   body{
     background:var(--cloth);
     color:var(--chalk);
@@ -134,7 +167,7 @@
 
   /* ---------- premise ---------- */
   .premise{background:var(--paper);color:var(--ink)}
-  .premise .tag{color:#6E6B5C}
+  .premise .tag{color:#6B685A}
   .premise .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
   .premise p+p{margin-top:18px}
   .premise .quote{
@@ -177,14 +210,14 @@
 
   /* ---------- about ---------- */
   .about{background:var(--paper);color:var(--ink)}
-  .about .tag{color:#6E6B5C}
+  .about .tag{color:#6B685A}
   .about .cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
   .about h2{font-size:clamp(32px,5vw,50px)}
   .about p+p{margin-top:18px}
   .creds{margin-top:28px;border-top:1px dashed rgba(32,36,47,.35);padding-top:20px}
   .creds div{display:flex;gap:14px;margin-bottom:9px;font-size:15px}
   .creds b{font-family:var(--ticket);text-transform:uppercase;letter-spacing:.16em;font-size:12px;
-           color:#6E6B5C;font-weight:600;min-width:92px;padding-top:3px}
+           color:#6B685A;font-weight:600;min-width:92px;padding-top:3px}
   @media(max-width:820px){.about .cols{grid-template-columns:1fr}}
 
   /* ---------- faq ---------- */
