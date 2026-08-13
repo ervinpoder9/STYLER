@@ -109,9 +109,8 @@
 
   /* ---------- hero ---------- */
   .hero{padding:clamp(64px,12vh,132px) 0 clamp(52px,8vh,84px)}
-  .hero h1{font-size:clamp(44px,8.4vw,86px);max-width:15ch;margin:22px 0 0}
+  .hero h1{font-size:clamp(44px,8.4vw,86px);margin:22px 0 0}
   .hero h1 em{font-style:italic;color:var(--wine-lift)}
-  @media(max-width:480px){.hero h1 .brk{display:block}}
   .hero p.lede{margin-top:26px;max-width:56ch;color:#CFCBBE;font-size:clamp(16px,2vw,19px)}
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
   .btn{
@@ -170,6 +169,9 @@
   .step .n{font-family:var(--ticket);font-size:12px;letter-spacing:.24em;color:var(--wine-lift);display:block;margin-bottom:14px}
   .step h3{font-size:23px;margin-bottom:10px}
   .step p{font-size:15px;color:var(--chalk-dim)}
+  .process-cta{margin-top:44px;padding-top:38px;border-top:1px dashed rgba(233,229,216,.3);text-align:center}
+  .process-cta p{color:var(--chalk-dim);font-size:16px}
+  .process-cta .cta-row{justify-content:center;margin-top:22px}
 
   /* ---------- about ---------- */
   .about{background:var(--paper);color:var(--ink)}
@@ -254,7 +256,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="tag">Personaalne stiilinõustamine — meestemood</span>
-    <h1><span style="display:block; white-space:nowrap">Stiili <span style="color:var(--wine-lift)">ei saa</span> osta.</span><span style="display:block; white-space:nowrap">Aga <span class="brk">millestki tuleb <span style="color:var(--wine-lift)">alustada</span>.</span></span></h1>
+    <h1><span style="display:block">Stiili <span style="color:var(--wine-lift)">ei saa</span> osta.</span><span style="display:block">Aga millestki tuleb <span style="color:var(--wine-lift)">alustada</span>.</span></h1>
     <p class="lede">Isiklik stiil on ebamugav teema paljude meeste jaoks. Meie, Stiilis, näitame sulle nii teoorias kui praktikas, kuidas riietusvalikud saavad olla osa sinu igapäevaelust ja seda rikastada.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="#enquire">Broneeri konsultatsioon</a>
@@ -368,6 +370,12 @@
         <span class="n">Samm 04</span>
         <h3>Järelkonsultatsioon</h3>
         <p>Teine, tasuta järelkonsultatsioon, kus vaatame üle, mis kohale jõudis. Mis sobib, mis läheb tagasi, ja kõik muud küsimused.</p>
+      </div>
+    </div>
+    <div class="process-cta rv">
+      <p>Kas oled valmis alustama?</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#enquire">Broneeri konsultatsioon</a>
       </div>
     </div>
   </div>
